@@ -32,6 +32,7 @@
 #include "SLNNode.h"
 #include "SettingsNode.h"
 #include "TestNode.h"
+#include "JsonFileNode.h"
 #include "TextFileNode.h"
 #include "UnityNode.h"
 #include "VCXProjectNode.h"
@@ -912,6 +913,7 @@ Node * NodeGraph::CreateNode( Node::Type type, AString && name, uint32_t nameHas
         case Node::TEXT_FILE_NODE: node = FNEW( TextFileNode() ); break;
         case Node::LIST_DEPENDENCIES_NODE: node = FNEW( ListDependenciesNode() ); break;
         case Node::COMPILER_INFO_NODE: node = FNEW( CompilerInfoNode() ); break;
+        case Node::JSON_FILE_NODE: node = FNEW( JsonFileNode() ); break;
         case Node::NUM_NODE_TYPES: ASSERT( false ); return nullptr;
     }
 

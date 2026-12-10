@@ -44,6 +44,7 @@ namespace
         0xFFFFFF, // TEXT_FILE_NODE
         0xEBABCB, // DIRECTORY_LIST_NODE
         0xDDA0DD, // COMPILER_INFO_NODE
+        0xFFFFFF, // JSON_FILE_NODE
     };
     // Ensure color vector is in sync
     static_assert( sizeof( g_ReportNodeColors ) / sizeof( uint32_t ) == Node::NUM_NODE_TYPES, "g_ReportNodeColors item count doesn't match NUM_NODE_TYPES" );

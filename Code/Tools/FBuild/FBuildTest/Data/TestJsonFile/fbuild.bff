@@ -1,0 +1,70 @@
+//
+// TestJsonFile
+//
+//------------------------------------------------------------------------------
+
+// Use the standard test environment
+//------------------------------------------------------------------------------
+#include "../testcommon.bff"
+Using( .StandardEnvironment )
+Settings {}
+
+// A generic catalog, built from defaults merged with overrides: struct members
+// are merged and arrays concatenated by FASTBuild, JsonFile mirrors the result
+//------------------------------------------------------------------------------
+.Defaults =
+[
+    .store =
+    [
+        .name           = 'Example Store'
+        .open           = true
+        .rating         = 4
+        .tags           = { 'books', 'music' }
+    ]
+]
+
+.BookA =
+[
+    .title              = 'A "Quoted" Title'
+    .authors            = { 'Jane Doe', 'John Smith' }
+    .year               = 1999
+    .inStock            = true
+]
+.BookB =
+[
+    .title              = 'Paths\With\Backslashes'
+    .authors            = { 'Anonymous' }
+    .year               = 2010
+    .inStock            = false
+]
+
+.Address =
+[
+    .street             = '1 Main Street'
+    .city               = 'Springfield'
+    .zip                = '12345'
+]
+
+.Overrides =
+[
+    .store =
+    [
+        .tags           = { 'games' }
+        .address        = .Address
+    ]
+    .books              = { .BookA, .BookB }
+    .empty =
+    [
+        .list           = {}
+        .object         = []
+    ]
+    .version            = 2
+]
+
+.Catalog = .Defaults + .Overrides
+
+JsonFile( 'JsonFile' )
+{
+    .JsonFileOutput = '$Out$/Test/JsonFile/catalog.json'
+    .JsonFileInput  = .Catalog
+}

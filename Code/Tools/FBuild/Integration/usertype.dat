@@ -26,6 +26,7 @@ Exec
 Executable
 ForEach
 If
+JsonFile
 Library
 ListDependencies
 ObjectList
@@ -139,6 +140,8 @@ Hidden
 IncludeSearchPath
 IntermediateDirectory
 Items
+JsonFileAlways
+JsonFileOutput
 Keyword
 LaunchFlags
 LayoutDir
