@@ -89,6 +89,7 @@
     "TextFile",
     "ListDependencies",
     "CompilerInfo",
+    "JsonFile",
 };
 // clang-format on
 static Mutex g_NodeEnvStringMutex;

@@ -797,6 +797,12 @@ void FBuild::DisplayTargetList( bool showHidden ) const
                 hidden = node->IsHidden();
                 break;
             }
+            case Node::JSON_FILE_NODE:
+            {
+                displayName = true;
+                hidden = node->IsHidden();
+                break;
+            }
             case Node::LIST_DEPENDENCIES_NODE: break;
             case Node::COMPILER_INFO_NODE: break;
             case Node::NUM_NODE_TYPES: ASSERT( false ); break;

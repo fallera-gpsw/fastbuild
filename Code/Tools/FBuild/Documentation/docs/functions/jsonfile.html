@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<link href="../style.css" rel="stylesheet" type="text/css">
+
+<html>
+<head>
+<link rel="shortcut icon" href="../../favicon.ico">
+<title>FASTBuild - Function Reference - JsonFile</title>
+</head>
+<body>
+	<div class='outer'>
+        <div>
+            <div class='logobanner'>
+                <a href='../home.html'><img src='../img/logo.png' style='position:relative;'/></a>
+	            <div class='contact'><a href='../contact.html' class='othernav'>Contact</a> &nbsp; | &nbsp; <a href='../license.html' class='othernav'>License</a></div>
+	        </div>
+	    </div>
+	    <div id='main'>
+	        <div class='navbar'>
+	            <a href='../home.html' class='lnavbutton'>Home</a><div class='navbuttonbreak'><div class='navbuttonbreakinner'></div></div>
+	            <a href='../features.html' class='navbutton'>Features</a><div class='navbuttonbreak'><div class='navbuttonbreakinner'></div></div>
+	            <a href='../documentation.html' class='navbutton'>Documentation</a><div class='navbuttongap'></div>
+	            <a href='../download.html' class='rnavbutton'><b>Download</b></a>
+	        </div>
+	        <div class='inner'>
+
+<h1>JsonFile</h1>
+    <div id='jsonfile' class='newsitemheader'>
+      JsonFile
+    </div>
+    <div class='newsitembody'>
+        <p>Creates a json file from a variable, which can be used as part of a subsequent build step.</p>
+        <p>The json is generated from .JsonFileInput as follows:</p>
+        <ul>
+          <li>A struct is written as a json object, with one member per variable (the leading '.' of the variable name is dropped).</li>
+          <li>An array of structs is written as a json array of objects.</li>
+          <li>A string is written as a json string (escaped as needed).</li>
+          <li>An array of strings is written as a json array of strings.</li>
+          <li>An int is written as a json number.</li>
+          <li>A bool is written as true or false.</li>
+        </ul>
+        <p>The json is indented with tabs. It is generated when the bff file is parsed, so the file is rewritten only when its contents change.</p>
+<div class='code'>
+JsonFile( alias )  ; (optional) Alias
+{
+    .JsonFileOutput         ; Output file to generate
+    .JsonFileInput          ; Variable to write as json (struct, array, string, int or bool)
+    .JsonFileAlways         ; (optional) Generate the file even if it already exists with the current contents.
+
+    ; Additional options
+    .Hidden                 ; (optional) Hide a target from -showtargets (default false)
+    .PreBuildDependencies   ; (optional) Force targets to be built before this JsonFile (Rarely needed,
+                            ; but useful if the output would be deleted by an earlier step.)
+}
+</div>
+    <h2>Example</h2>
+<div class='code'>
+.Defaults =
+[
+    .name       = 'Example Store'
+    .open       = true
+    .tags       = { 'books', 'music' }
+]
+.Overrides =
+[
+    .tags       = { 'games' }
+    .version    = 2
+]
+.Catalog = .Defaults + .Overrides
+
+JsonFile( 'Catalog' )
+{
+    .JsonFileOutput = 'out/catalog.json'
+    .JsonFileInput  = .Catalog
+}
+</div>
+        <p>Generates out/catalog.json:</p>
+<div class='code'>
+{
+	"name": "Example Store",
+	"open": true,
+	"tags": [
+		"books",
+		"music",
+		"games"
+	],
+	"version": 2
+}
+</div>
+    </div>
+
+
+
+
+    </div><div class='footer'>&copy; 2012-2026 Franta Fulin</div></div></div>
+</body>
+</html>

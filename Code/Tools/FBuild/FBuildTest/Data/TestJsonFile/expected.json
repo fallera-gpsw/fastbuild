@@ -1,0 +1,41 @@
+{
+	"store": {
+		"name": "Example Store",
+		"open": true,
+		"rating": 4,
+		"tags": [
+			"books",
+			"music",
+			"games"
+		],
+		"address": {
+			"street": "1 Main Street",
+			"city": "Springfield",
+			"zip": "12345"
+		}
+	},
+	"books": [
+		{
+			"title": "A \"Quoted\" Title",
+			"authors": [
+				"Jane Doe",
+				"John Smith"
+			],
+			"year": 1999,
+			"inStock": true
+		},
+		{
+			"title": "Paths\\With\\Backslashes",
+			"authors": [
+				"Anonymous"
+			],
+			"year": 2010,
+			"inStock": false
+		}
+	],
+	"empty": {
+		"list": [],
+		"object": {}
+	},
+	"version": 2
+}

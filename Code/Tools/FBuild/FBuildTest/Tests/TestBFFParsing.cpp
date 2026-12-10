@@ -19,6 +19,9 @@
 TEST_GROUP( TestBFFParsing, FBuildTest )
 {
 public:
+    // Helpers
+    void ElifFileExistsDirective_TruePath() const;
+    void ElifFileExistsDirective_FalsePath() const;
 };
 
 //------------------------------------------------------------------------------
@@ -609,6 +612,13 @@ TEST_CASE( TestBFFParsing, ElifFileExistsDirective )
                    "    #error\n"
                    "#endif" );
 
+    ElifFileExistsDirective_TruePath();
+    ElifFileExistsDirective_FalsePath();
+}
+
+//------------------------------------------------------------------------------
+void TestBFFParsing::ElifFileExistsDirective_TruePath() const
+{
     // Check changes are detected (or not) between builds
     {
         const char * rootBFF = "../tmp/Test/BFFParsing/FileExistsDirective/elif_true_path_file_exists_directive.dat";
@@ -695,7 +705,11 @@ TEST_CASE( TestBFFParsing, ElifFileExistsDirective )
             TEST_ASSERT( output.Find( "File does not exist" ) );
         }
     }
+}
 
+//------------------------------------------------------------------------------
+void TestBFFParsing::ElifFileExistsDirective_FalsePath() const
+{
     // Check changes are detected (or not) between builds
     {
         const char * rootBFF = "../tmp/Test/BFFParsing/FileExistsDirective/elif_false_path_file_exists_directive.dat";
