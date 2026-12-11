@@ -15,7 +15,6 @@
 TEST_GROUP( TestJsonFile, FBuildTest )
 {
 public:
-    const char * const mOutput = "../tmp/Test/JsonFile/catalog.json";
 };
 
 //------------------------------------------------------------------------------
@@ -40,7 +39,7 @@ TEST_CASE( TestJsonFile, Build )
     // structs are arrays, strings are escaped, ints and bools are json values,
     // and the merged structs (.Defaults + .Overrides) have their members merged
     AString json;
-    LoadFileContentsAsString( mOutput, json );
+    LoadFileContentsAsString( "../tmp/Test/JsonFile/catalog.json", json );
     AString expected;
     LoadFileContentsAsString( "Tools/FBuild/FBuildTest/Data/TestJsonFile/expected.json", expected );
     json.Replace( "\r", "" );
