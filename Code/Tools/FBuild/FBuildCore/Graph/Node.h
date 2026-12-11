@@ -101,6 +101,7 @@ public:
         TEXT_FILE_NODE = 22,
         LIST_DEPENDENCIES_NODE = 23,
         COMPILER_INFO_NODE = 24,
+        JSON_FILE_NODE = 25,
         // Make sure you update 's_NodeTypeNames' in the cpp
         NUM_NODE_TYPES      // leave this last
     };
